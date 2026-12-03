@@ -19,6 +19,7 @@ FACE_RECOGNITION_MODEL = PROJECT_DIR / "face_recognition_sface_2021dec.onnx"
 HAND_MODEL = PROJECT_DIR / "hand_landmarker.task"
 
 COSINE_THRESHOLD = 0.40
+FACE_DETECTION_CONFIDENCE_THRESHOLD = 0.8
 FINGER_TIPS = (8, 12, 16, 20)
 HAND_CONNECTIONS = (
     (0, 1), (1, 2), (2, 3), (3, 4),
@@ -330,12 +331,15 @@ class FaceRecognizer:
                 if owner_path.is_file()
                 else []
             )
-        if not users:
-            raise FileNotFoundError("Aucun visage enregistré. Enregistrez d'abord un visage.")
         self.set_threshold(threshold)
 
         self._detector = cv2.FaceDetectorYN.create(
-            str(FACE_DETECTION_MODEL), "", (320, 320), 0.8, 0.3, 5000
+            str(FACE_DETECTION_MODEL),
+            "",
+            (320, 320),
+            FACE_DETECTION_CONFIDENCE_THRESHOLD,
+            0.3,
+            5000,
         )
         self._recognizer = cv2.FaceRecognizerSF.create(str(FACE_RECOGNITION_MODEL), "")
         self._user_features: list[tuple[str, Any]] = []
@@ -369,45 +373,66 @@ class FaceRecognizer:
             self.last_match_name = None
             return frame, None, None
 
+        faces = [
+            face
+            for face in faces
+            if float(face[-1]) >= FACE_DETECTION_CONFIDENCE_THRESHOLD
+        ]
+        if not faces:
+            self.last_match_name = None
+            return frame, None, None
+
         contains_unknown = False
         authorized_names: list[str] = []
         best_score: float | None = None
         for face in faces:
             x, y, face_width, face_height = map(int, face[:4])
-            aligned = self._recognizer.alignCrop(frame, face)
-            feature = self._recognizer.feature(aligned)
-            name, score = max(
-                (
+            name: str | None = None
+            score: float | None = None
+            if self._user_features:
+                aligned = self._recognizer.alignCrop(frame, face)
+                feature = self._recognizer.feature(aligned)
+                name, score = max(
                     (
-                        registered_name,
-                        float(
-                            self._recognizer.match(
-                                registered_feature,
-                                feature,
-                                cv2.FaceRecognizerSF_FR_COSINE,
-                            )
-                        ),
-                    )
-                    for registered_name, registered_feature in self._user_features
-                ),
-                key=lambda match: match[1],
+                        (
+                            registered_name,
+                            float(
+                                self._recognizer.match(
+                                    registered_feature,
+                                    feature,
+                                    cv2.FaceRecognizerSF_FR_COSINE,
+                                )
+                            ),
+                        )
+                        for registered_name, registered_feature in self._user_features
+                    ),
+                    key=lambda match: match[1],
+                )
+            matched = (
+                name is not None
+                and score is not None
+                and score >= self._threshold
             )
-            matched = score >= self._threshold
-            if matched:
+            if matched and name is not None:
                 authorized_names.append(name)
             else:
                 contains_unknown = True
-            if best_score is None or score > best_score:
+            if score is not None and (best_score is None or score > best_score):
                 best_score = score
 
             color = (0, 190, 75) if matched else (0, 0, 255)
-            label = name if matched else "Utilisateur inconnu"
+            label = name if matched and name is not None else "Visage non reconnu"
+            label_text = (
+                f"{label} ({score:.2f})"
+                if matched and score is not None
+                else label
+            )
             cv2.rectangle(
                 frame, (x, y), (x + face_width, y + face_height), color, 2
             )
             cv2.putText(
                 frame,
-                f"{label} ({score:.2f})",
+                label_text,
                 (x, max(y - 10, 25)),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.7,

@@ -39,17 +39,25 @@ class FakeFaceModel:
         return scores[(registered_feature, face_feature)]
 
 
-def face_box(x: int) -> list[float]:
-    return [x, 10, 20, 20] + [0.0] * 11
+def face_box(x: int, confidence: float = 0.99) -> list[float]:
+    return [x, 10, 20, 20] + [0.0] * 10 + [confidence]
 
 
 class FaceAuthorizationTests(unittest.TestCase):
-    def make_recognizer(self, boxes: list[list[float]]) -> FaceRecognizer:
+    def make_recognizer(
+        self,
+        boxes: list[list[float]],
+        user_features: list[tuple[str, int]] | None = None,
+    ) -> FaceRecognizer:
         recognizer = FaceRecognizer.__new__(FaceRecognizer)
         recognizer._threshold = 0.4
         recognizer._detector = FakeFaceDetector(np.array(boxes, dtype=np.float32))
         recognizer._recognizer = FakeFaceModel()
-        recognizer._user_features = [("Alice", 1), ("Bob", 2)]
+        recognizer._user_features = (
+            [("Alice", 1), ("Bob", 2)]
+            if user_features is None
+            else user_features
+        )
         recognizer.last_match_name = None
         return recognizer
 
@@ -89,19 +97,69 @@ class FaceAuthorizationTests(unittest.TestCase):
         self.assertIs(authorized, False)
         self.assertIsNone(recognizer.last_match_name)
         self.assertTupleEqual(tuple(frame[15, 40]), (0, 0, 255))
-        self.assertIn("Utilisateur inconnu", put_text.call_args.args[1])
+        self.assertIn("Visage non reconnu", put_text.call_args.args[1])
         self.assertEqual(
             authorized_led_count(True, authorized is True, True, True, 3),
             0,
         )
 
+    def test_low_confidence_face_is_not_classified_as_unknown(self) -> None:
+        recognizer = self.make_recognizer([face_box(40, confidence=0.79)])
+
+        with patch("security_core.cv2.rectangle") as rectangle:
+            frame, authorized, score = recognizer.process(
+                np.zeros((80, 80, 3), dtype=np.uint8)
+            )
+
+        self.assertIsNone(authorized)
+        self.assertIsNone(score)
+        self.assertIsNone(recognizer.last_match_name)
+        rectangle.assert_not_called()
+        self.assertFalse(frame.any())
+
+    def test_empty_registry_still_detects_each_face_as_unrecognized(self) -> None:
+        detector = FakeFaceDetector(
+            np.array([face_box(10), face_box(40)], dtype=np.float32)
+        )
+        with (
+            patch("security_core.Path.is_file", return_value=True),
+            patch.object(cv2.FaceDetectorYN, "create", return_value=detector),
+            patch.object(
+                cv2.FaceRecognizerSF, "create", return_value=FakeFaceModel()
+            ),
+            patch("security_core.cv2.putText") as put_text,
+        ):
+            recognizer = FaceRecognizer(users=[])
+            frame, authorized, score = recognizer.process(
+                np.zeros((80, 80, 3), dtype=np.uint8)
+            )
+
+        self.assertIs(authorized, False)
+        self.assertIsNone(score)
+        self.assertIsNone(recognizer.last_match_name)
+        self.assertTupleEqual(tuple(frame[15, 10]), (0, 0, 255))
+        self.assertTupleEqual(tuple(frame[15, 40]), (0, 0, 255))
+        self.assertEqual(
+            [call.args[1] for call in put_text.call_args_list],
+            ["Visage non reconnu", "Visage non reconnu"],
+        )
+
     def test_unknown_face_denies_frame_with_an_authorized_person(self) -> None:
         recognizer = self.make_recognizer([face_box(10), face_box(40)])
 
-        _, authorized, _ = recognizer.process(np.zeros((80, 80, 3), dtype=np.uint8))
+        with patch("security_core.cv2.putText") as put_text:
+            frame, authorized, _ = recognizer.process(
+                np.zeros((80, 80, 3), dtype=np.uint8)
+            )
 
         self.assertIs(authorized, False)
         self.assertIsNone(recognizer.last_match_name)
+        self.assertTupleEqual(tuple(frame[15, 10]), (0, 190, 75))
+        self.assertTupleEqual(tuple(frame[15, 40]), (0, 0, 255))
+        self.assertEqual(
+            [call.args[1].split(" (", 1)[0] for call in put_text.call_args_list],
+            ["Alice", "Visage non reconnu"],
+        )
 
     def test_led_commands_require_an_authorized_face_and_detected_hand(self) -> None:
         self.assertEqual(

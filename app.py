@@ -40,12 +40,23 @@ st.markdown(
     .stApp [data-testid="stCaptionContainer"] p { color:#53675d !important; }
     [data-testid="stHeader"] { display:none; }
     [data-testid="stMainBlockContainer"] { max-width:1480px; padding-top:.7rem; padding-bottom:.7rem !important; }
+    [data-testid="stMainBlockContainer"]:has(.metric-card) { padding-top:.25rem; }
+    [data-testid="stMainBlockContainer"]:has(.topbar-brand) { padding-top:.25rem !important; }
+    [data-testid="stMainBlockContainer"]:has(.metric-card) div[data-testid="stVerticalBlockBorderWrapper"] { border-radius:16px; padding:.9rem !important; }
     div[data-testid="stVerticalBlockBorderWrapper"] { border-color:#e8efeb; border-radius:18px; box-shadow:0 6px 20px rgba(20,65,43,.07); background:rgba(255,255,255,.96); padding:.7rem !important; }
     .stApp [data-testid="stVerticalBlock"] { gap:.65rem !important; }
-    .topbar-brand { display:flex; align-items:center; gap:10px; white-space:nowrap; padding-top:5px; font-weight:800; font-size:19px; color:#102820; }
+    [data-testid="stMainBlockContainer"]:has(.metric-card) > [data-testid="stVerticalBlock"] { gap:clamp(1rem,1.4vw,1.25rem) !important; }
+    [data-testid="stMainBlockContainer"]:has(.metric-card) [data-testid="stHorizontalBlock"]:not(:has(.topbar-brand)) { gap:clamp(1rem,1.5vw,1.5rem) !important; }
+    .topbar-brand { display:flex; align-items:center; gap:10px; white-space:nowrap; font-weight:800; font-size:19px; color:#102820; }
     .brand-mark { width:36px; height:36px; display:grid; place-items:center; color:#fff; background:linear-gradient(145deg,#11a46a,#056b46); border-radius:12px; font-size:20px; }
-    .topbar-profile { text-align:right; white-space:nowrap; color:#18352b; font-weight:650; padding-top:10px; }
-    [data-testid="stButtonGroup"] [role="radiogroup"] { display:flex; flex-wrap:wrap; gap:3px; background:transparent; }
+    [data-testid="stMarkdown"]:has(.topbar-brand) { min-height:36px; }
+    [data-testid="stMarkdownContainer"]:has(.topbar-brand) { display:flex; align-items:center; min-height:36px; }
+    [data-testid="stHorizontalBlock"]:has(.topbar-brand) { align-items:center; gap:1rem; padding-bottom:.4rem; border-bottom:1px solid #e8efeb; }
+    [data-testid="stHorizontalBlock"]:has(.topbar-brand) > [data-testid="stColumn"]:first-child { flex:0 0 auto !important; width:auto !important; }
+    [data-testid="stHorizontalBlock"]:has(.topbar-brand) > [data-testid="stColumn"]:last-child { flex:1 1 auto !important; min-width:0; }
+    [data-testid="stHorizontalBlock"]:has(.topbar-brand) > [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlock"] { align-items:flex-end; }
+    [data-testid="stHorizontalBlock"]:has(.topbar-brand) [data-testid="stButtonGroup"] { width:100%; max-width:100%; }
+    [data-testid="stButtonGroup"] [role="radiogroup"] { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:3px; background:transparent; }
     [data-testid="stButtonGroup"] button[data-variant="segmented_control"] { white-space:nowrap; border:1px solid transparent; border-radius:10px; padding:7px 9px; font-size:12px; font-weight:650; color:#53685d; background:transparent; }
     [data-testid="stButtonGroup"] button[data-variant="segmented_control"] p { color:inherit !important; }
     [data-testid="stButtonGroup"] button[data-variant="segmented_control"][data-selected="true"] { background:#e8f7ef; color:#056b46; border-color:#d6eee0; }
@@ -55,49 +66,36 @@ st.markdown(
     label:has(input[role="switch"]:checked) > div:nth-child(2) { background:#078b57 !important; }
     [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input { background:#fff; color:#18372b; border-color:#d5e5db; }
     [data-testid="stTextInput"] input:focus, [data-testid="stNumberInput"] input:focus { border-color:#078b57; box-shadow:0 0 0 1px #078b57; }
-    .hero { display:flex; align-items:center; justify-content:space-between; gap:18px; background:linear-gradient(110deg,#fff 5%,#f0faf4 73%,#e0f5eb); border:1px solid #e5f1e9; border-radius:22px; padding:24px 34px; margin:6px 0 19px; min-height:142px; overflow:hidden; }
-    .hero-kicker { color:#078b57; background:#e7f7ee; border-radius:99px; display:inline-block; padding:6px 12px; font-size:12px; font-weight:700; margin-bottom:10px; }
-    .hero h1 { font-size:clamp(26px,3vw,39px); letter-spacing:-1.2px; margin:0 0 5px; color:#102820; }
-    .stApp .hero p { color:#556d61 !important; margin:0; font-size:15px; }
-    .hero-art { min-width:190px; text-align:center; font-size:78px; color:#087b52; filter:drop-shadow(0 10px 12px rgba(0,100,60,.13)); opacity:.9; }
-    .hero-compact { min-height:0; padding:11px 20px; margin:0 0 11px; border-radius:16px; }
-    .hero-compact .hero-kicker { padding:4px 9px; margin-bottom:4px; font-size:10px; }
-    .hero-compact h1 { font-size:24px; letter-spacing:-.5px; }
-    .hero-compact .hero-title { color:#102820; font-size:24px; font-weight:800; letter-spacing:-.5px; line-height:1.1; margin:0 0 3px; }
-    .hero-compact p { font-size:13px !important; }
-    .hero-compact .hero-art { min-width:60px; font-size:36px; }
     .page-intro { display:flex; align-items:center; gap:16px; background:linear-gradient(110deg,#fff,#f0faf4); border:1px solid #e5f1e9; border-radius:18px; padding:17px 22px; margin:5px 0 16px; }
     .page-intro-icon { display:grid; place-items:center; flex:0 0 46px; width:46px; height:46px; border-radius:14px; background:#e8f7ef; color:#078b57; font-size:23px; }
     .page-intro h1 { font-size:clamp(23px,2.5vw,31px); letter-spacing:-.5px; line-height:1.2; margin:0 0 4px; }
     .stApp .page-intro p { color:#556d61 !important; margin:0; font-size:14px; }
-    .metric-card { display:flex; align-items:center; gap:11px; min-height:70px; background:#fff; border:1px solid #e8efeb; border-radius:15px; padding:11px; box-shadow:0 6px 18px rgba(20,65,43,.06); }
+    .metric-card { display:flex; align-items:center; gap:12px; min-height:90px; box-sizing:border-box; background:#fff; border:1px solid #e8efeb; border-radius:16px; padding:14px; box-shadow:0 6px 18px rgba(20,65,43,.06); }
+    [data-testid="stMainBlockContainer"]:has(.metric-card) [data-testid="stMarkdownContainer"]:has(.metric-card) { margin-bottom:0 !important; }
     .metric-label { color:#52675d; font-size:12px; margin:1px 0 5px; }
     .metric-value { color:#102820; font-size:clamp(14px,1.35vw,19px); font-weight:800; line-height:1.15; overflow-wrap:anywhere; }
     .metric-card > div:last-child { min-width:0; }
     .metric-icon { flex:0 0 38px; width:38px; height:38px; display:grid; place-items:center; background:#eaf8f0; border-radius:50%; color:#078b57; font-size:19px; }
-    .section-title { font-size:16px; font-weight:750; line-height:1.2; margin:0 0 6px; color:#17382d; }
-    .camera-frame img { border-radius:14px; }
+    .section-title { font-size:16px; font-weight:750; line-height:1.2; margin:0 0 8px; color:#17382d; }
+    .camera-frame img { border-radius:16px; }
     .camera-live-label { display:flex; justify-content:flex-end; margin:-5px 0 5px; }
-    .camera-placeholder { min-height:200px; aspect-ratio:16 / 9; max-height:min(42vh,520px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#d5eee0; background:linear-gradient(145deg,#17392c,#0d241a); border-radius:16px; }
+    .camera-placeholder { min-height:200px; aspect-ratio:16 / 9; max-height:min(46vh,520px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#d5eee0; background:linear-gradient(145deg,#17392c,#0d241a); border-radius:16px; }
     .camera-placeholder span { color:#52c58c; font-size:36px; }
     .camera-placeholder strong { color:#fff; font-size:16px; }
     .camera-placeholder small { color:#d0dfd6; }
-    .status-row { display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #edf2ef; gap:12px; }
+    .status-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #edf2ef; gap:12px; }
     .status-row:last-child { border-bottom:0; padding-bottom:0; }
     .pill { border-radius:999px; padding:5px 11px; font-weight:700; font-size:12px; white-space:nowrap; }
     .pill-ok { color:#067446; background:#e3f7e9; }
     .pill-warn { color:#95620b; background:#fff4d8; }
     .pill-danger { color:#9b2c2c; background:#fdeaea; }
     .pill-off { color:#63716b; background:#edf2ef; }
-    .led-card { background:#f3f9f5; border:1px solid #e6f0e9; padding:9px 5px; border-radius:13px; text-align:center; }
+    .led-card { background:#f3f9f5; border:1px solid #e6f0e9; padding:12px 8px; border-radius:14px; text-align:center; }
     .led-light { font-size:26px; line-height:1.2; color:#b6c3ba; }
     .led-on { color:#24c83c; text-shadow:0 0 14px #7ef38b; }
     .led-name { margin-top:5px; font-size:13px; font-weight:650; }
     .hint { color:var(--muted); font-size:13px; }
-    .user-list { display:flex; flex-wrap:wrap; align-items:center; gap:5px; padding:7px 0 1px; color:#344b40; font-size:12px; }
-    .user-list > span:first-child { font-weight:700; margin-right:3px; }
-    .user-tag { display:inline-block; padding:3px 8px; border-radius:99px; background:#e8f7ef; color:#056b46; font-weight:650; }
-    .recent-event { display:flex; align-items:center; gap:8px; padding:1px 0; border-bottom:1px solid #edf2ef; min-width:0; }
+    .recent-event { display:flex; align-items:center; gap:10px; padding:5px 0; border-bottom:1px solid #edf2ef; min-width:0; }
     .recent-event:last-child { border-bottom:0; }
     .recent-event span { flex:0 0 auto; color:#078b57; font-size:11px; font-weight:700; }
     .recent-event strong { color:#344b40; font-size:11px; font-weight:550; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -109,8 +107,9 @@ st.markdown(
     div.stButton > button:not([kind="primary"]):hover { background:#f0faf4; border-color:#b9ddc7; color:#056b46; }
     div.stButton > button:disabled { background:#f3f7f4 !important; color:#899a90 !important; border-color:#e4ece7 !important; }
     .stApp div.stButton > button:disabled p { color:#899a90 !important; }
-    div[data-testid="stImage"] { display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:16 / 9; max-height:520px; max-height:min(42vh,520px); overflow:hidden; background:#10251c; border-radius:16px; }
-    div[data-testid="stImage"] img { width:100%; height:100%; max-height:520px; max-height:min(42vh,520px); object-fit:contain; border-radius:16px; }
+    .st-key-dashboard_add_user_button div.stButton > button { width:auto; min-height:36px; padding:0 16px; }
+    div[data-testid="stImage"] { display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:16 / 9; max-height:520px; max-height:min(46vh,520px); overflow:hidden; background:#10251c; border-radius:16px; }
+    div[data-testid="stImage"] img { width:100%; height:100%; max-height:520px; max-height:min(46vh,520px); object-fit:contain; border-radius:16px; }
     div[data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) { background:#e8f7ef !important; border:1px solid #d6eee0; border-radius:14px; }
     div[data-testid="stAlertContentInfo"] { background:transparent !important; }
     .stApp [data-testid="stAlertContentInfo"] p { color:#24513d !important; }
@@ -118,22 +117,20 @@ st.markdown(
     .stApp [data-testid="stAlertContentWarning"] p { color:#805b09 !important; }
     .stApp [data-testid="stAlertContentSuccess"] p { color:#126b43 !important; }
     @media (max-width: 850px) {
-      .hero { padding:20px; } .hero-art { min-width:90px; font-size:55px; }
       .topbar-brand { font-size:16px; }
       [data-testid="stMainBlockContainer"] { padding-left:1rem; padding-right:1rem; }
       .page-intro { padding:15px 17px; }
     }
+    @media (max-width: 700px) {
+      [data-testid="stHorizontalBlock"]:has(.topbar-brand) { flex-direction:column; align-items:stretch; gap:.25rem; }
+      [data-testid="stHorizontalBlock"]:has(.topbar-brand) > [data-testid="stColumn"] { flex:0 0 auto !important; width:100% !important; min-width:0; }
+      [data-testid="stHorizontalBlock"]:has(.topbar-brand) > [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlock"] { align-items:flex-end; }
+    }
     @media (max-width: 620px) {
-      .hero-art, .topbar-profile { display:none; }
-      .hero { min-height:auto; padding:19px; }
       .page-intro { align-items:flex-start; gap:12px; padding:14px; }
       .page-intro-icon { flex-basis:40px; width:40px; height:40px; }
       div[data-testid="stImage"] { max-height:45vh; }
       div[data-testid="stImage"] img { max-height:45vh; }
-      [data-testid="stHorizontalBlock"]:has(.topbar-brand) { flex-wrap:wrap; row-gap:.25rem; }
-      [data-testid="stHorizontalBlock"]:has(.topbar-brand) > [data-testid="stColumn"]:nth-child(1),
-      [data-testid="stHorizontalBlock"]:has(.topbar-brand) > [data-testid="stColumn"]:nth-child(2) { flex:1 1 100% !important; min-width:100% !important; }
-      [data-testid="stHorizontalBlock"]:has(.topbar-brand) > [data-testid="stColumn"]:nth-child(3) { display:none; }
     }
     </style>
     """,
@@ -179,6 +176,8 @@ def ensure_resources() -> None:
     st.session_state.setdefault("recognition_threshold", COSINE_THRESHOLD)
     st.session_state.setdefault("registration_name", "")
     st.session_state.setdefault("registration_form_open", False)
+    st.session_state.setdefault("registration_camera_started", False)
+    st.session_state.setdefault("registration_captured_frame", None)
     st.session_state.setdefault("capture_message", "")
     st.session_state.setdefault("capture_error", "")
     st.session_state.setdefault("pending_delete_user_id", None)
@@ -245,6 +244,21 @@ def start_camera() -> None:
         log_event("Caméra démarrée")
     except (RuntimeError, ValueError, cv2.error) as error:
         st.session_state.camera_error = str(error)
+
+
+def release_registration_camera(clear_captured_frame: bool = True) -> str | None:
+    close_error = None
+    if st.session_state.registration_camera_started and camera.is_open:
+        try:
+            camera.close()
+        except (OSError, RuntimeError, cv2.error) as error:
+            close_error = f"Impossible de libérer la caméra : {error}"
+    st.session_state.registration_camera_started = False
+    st.session_state.latest_frame = None
+    st.session_state.last_frame_time = None
+    if clear_captured_frame:
+        st.session_state.registration_captured_frame = None
+    return close_error
 
 
 def close_hand_detector() -> None:
@@ -404,9 +418,9 @@ def reset_system() -> list[str]:
 
 
 def register_latest_face(name: str) -> RegisteredUser:
-    frame = st.session_state.get("latest_frame")
-    if frame is None or not camera_is_active():
-        raise RuntimeError("Démarrez la caméra et attendez la première image.")
+    frame = st.session_state.get("registration_captured_frame")
+    if frame is None:
+        raise RuntimeError("Capturez une photo avant l’enregistrement.")
     user = UserRegistry().register(name, frame.copy())
     st.session_state.face_status = None
     st.session_state.face_match_name = None
@@ -462,15 +476,60 @@ def refresh_face_recognition_after_user_change() -> None:
 
 
 def on_open_registration() -> None:
+    st.session_state.page_navigation = "Gestion des utilisateurs"
     st.session_state.registration_form_open = True
+    st.session_state.registration_camera_started = False
+    st.session_state.registration_captured_frame = None
+    st.session_state.latest_frame = None
+    st.session_state.last_frame_time = None
     st.session_state.registration_name = ""
     st.session_state.capture_message = ""
     st.session_state.capture_error = ""
 
 
+def on_start_registration_camera() -> None:
+    st.session_state.capture_error = ""
+    st.session_state.capture_message = ""
+    st.session_state.registration_captured_frame = None
+    st.session_state.latest_frame = None
+    st.session_state.last_frame_time = None
+    if not camera.is_open:
+        start_camera()
+    st.session_state.registration_camera_started = camera.is_open
+    if not camera.is_open:
+        st.session_state.capture_error = st.session_state.get(
+            "camera_error",
+            "Impossible de démarrer la caméra.",
+        )
+
+
+def on_capture_registration_photo() -> None:
+    st.session_state.capture_error = ""
+    st.session_state.capture_message = ""
+    frame = st.session_state.get("latest_frame")
+    if (
+        not st.session_state.registration_camera_started
+        or frame is None
+        or not camera_is_active()
+    ):
+        st.session_state.capture_error = (
+            "Démarrez la caméra et attendez une image avant de capturer."
+        )
+        return
+    st.session_state.registration_captured_frame = frame.copy()
+
+
+def on_retake_registration_photo() -> None:
+    st.session_state.registration_captured_frame = None
+    st.session_state.capture_error = ""
+    st.session_state.capture_message = ""
+
+
 def on_cancel_registration() -> None:
     st.session_state.registration_form_open = False
     st.session_state.registration_name = ""
+    st.session_state.capture_message = ""
+    st.session_state.capture_error = release_registration_camera()
 
 
 def on_rename_user(user_id: str, widget_key: str) -> None:
@@ -577,8 +636,14 @@ def on_register_face() -> None:
         st.session_state.capture_message = f"Visage enregistré : {user.name}."
         st.session_state.registration_form_open = False
         st.session_state.registration_name = ""
+        st.session_state.capture_error = release_registration_camera()
     except (FileNotFoundError, RuntimeError, ValueError, OSError, cv2.error) as error:
         st.session_state.capture_error = str(error)
+
+
+def on_leave_user_management() -> None:
+    if st.session_state.registration_form_open:
+        on_cancel_registration()
 
 
 def face_status_label() -> str:
@@ -590,9 +655,9 @@ def face_status_label() -> str:
         return "En attente"
     if st.session_state.face_status is True:
         name = st.session_state.get("face_match_name")
-        return f"AUTHORIZED · {name}" if name else "AUTHORIZED"
+        return f"Visage autorisé : {name}" if name else "Visage autorisé"
     if st.session_state.face_status is False:
-        return "Utilisateur inconnu · accès refusé"
+        return "Visage non reconnu · accès refusé"
     return "Aucun visage détecté"
 
 
@@ -632,8 +697,8 @@ def hand_status_class() -> str:
 
 @st.fragment(run_every="300ms")
 def dashboard_status() -> None:
-    status_column, led_column, event_column = st.columns([1.15, 1.15, 1.5])
-    with status_column, st.container(border=True):
+    status_column, led_column, event_column = st.columns(3, gap="medium")
+    with status_column, st.container(border=True, height="stretch"):
         st.markdown('<div class="section-title">Résultats</div>', unsafe_allow_html=True)
         for label, value, css_class in (
             ("Visage", face_status_label(), face_status_class()),
@@ -643,13 +708,13 @@ def dashboard_status() -> None:
                 f'<div class="status-row"><span>{label}</span><span class="pill {css_class}">{escape(value)}</span></div>',
                 unsafe_allow_html=True,
             )
-    with led_column, st.container(border=True):
+    with led_column, st.container(border=True, height="stretch"):
         st.markdown('<div class="section-title">Arduino · DEL</div>', unsafe_allow_html=True)
         render_leds(
             arduino.led_states if arduino.is_connected else None,
             arduino.is_connected and st.session_state.last_arduino_count >= 0,
         )
-    with event_column, st.container(border=True):
+    with event_column, st.container(border=True, height="stretch"):
         st.markdown('<div class="section-title">Événements récents</div>', unsafe_allow_html=True)
         recent_events = st.session_state.get("events", [])[:3]
         if not recent_events:
@@ -720,7 +785,7 @@ def live_camera(show_preview: bool = True) -> None:
         "Aucun visage détecté" if face_authorized is None
         else f"Visage autorisé : {st.session_state.face_match_name}"
         if face_authorized
-        else "Visage inconnu détecté"
+        else "Visage non reconnu détecté"
     )
     current_hand_event = (
         f"Main détectée : {count} doigt(s) levé(s)" if detected
@@ -766,11 +831,11 @@ def live_camera(show_preview: bool = True) -> None:
     status_columns = st.columns(3)
     face_label = (
         "Désactivée" if not st.session_state.face_enabled
-        else f"AUTHORIZED · {st.session_state.face_match_name} · {face_score:.2f}"
+        else f"Visage autorisé : {st.session_state.face_match_name} · {face_score:.2f}"
         if face_authorized is True and face_score is not None
-        else f"AUTHORIZED · {st.session_state.face_match_name}"
+        else f"Visage autorisé : {st.session_state.face_match_name}"
         if face_authorized is True
-        else "Utilisateur inconnu · accès refusé" if face_authorized is False
+        else "Visage non reconnu · accès refusé" if face_authorized is False
         else "Aucun visage détecté"
     )
     face_css = (
@@ -823,6 +888,30 @@ def live_camera(show_preview: bool = True) -> None:
         st.rerun()
 
 
+@st.fragment(run_every="250ms")
+def registration_camera_preview() -> None:
+    if not st.session_state.registration_camera_started:
+        return
+    try:
+        frame = camera.read()
+    except (RuntimeError, cv2.error) as error:
+        close_error = release_registration_camera(clear_captured_frame=False)
+        error_message = str(error)
+        if close_error:
+            error_message = f"{error_message} · {close_error}"
+        st.session_state.capture_error = error_message
+        st.rerun()
+        return
+    st.session_state.latest_frame = frame.copy()
+    st.session_state.last_frame_time = time.monotonic()
+    st.image(
+        frame,
+        channels="BGR",
+        width=320,
+        alt="Aperçu de la caméra d’enregistrement",
+    )
+
+
 def render_camera_toggle(key: str) -> None:
     start_column, stop_column = st.columns(2)
     with start_column:
@@ -868,17 +957,6 @@ def render_dashboard_controls(
         )
         if registry_error:
             st.error(f"Registre indisponible : {registry_error}")
-        elif registered_users:
-            user_tags = "".join(
-                f'<span class="user-tag">{escape(user.name)}</span>'
-                for user in registered_users
-            )
-            st.markdown(
-                f'<div class="user-list"><span>Utilisateurs</span>{user_tags}</div>',
-                unsafe_allow_html=True,
-            )
-        else:
-            st.caption("Aucun utilisateur enregistré.")
         if st.session_state.get("face_error"):
             st.error(f"Reconnaissance faciale : {st.session_state.face_error}")
         if st.session_state.get("hand_error"):
@@ -906,15 +984,16 @@ def render_user_management(
             '<div class="section-title">Gestion des utilisateurs</div>',
             unsafe_allow_html=True,
         )
-        st.button(
-            "Ajouter un utilisateur",
-            key="add_user_button",
-            type="primary",
-            disabled=registered_users is None,
-            on_click=on_open_registration,
-        )
-        if st.session_state.registration_form_open:
-            with st.form("register_user_form"):
+        if not st.session_state.registration_form_open:
+            st.button(
+                "+ Ajouter un utilisateur",
+                key="add_user_button",
+                type="primary",
+                disabled=registered_users is None,
+                on_click=on_open_registration,
+            )
+        else:
+            with st.container(border=True):
                 st.text_input(
                     "Nom de l’utilisateur",
                     key="registration_name",
@@ -922,25 +1001,74 @@ def render_user_management(
                     max_chars=80,
                     disabled=registered_users is None,
                 )
-                capture_column, cancel_column = st.columns(2)
-                with capture_column:
-                    st.form_submit_button(
-                        "Capturer et enregistrer",
+                preview_column, verification_column = st.columns(2, gap="medium")
+                with preview_column:
+                    st.markdown(
+                        '<div class="section-title">Aperçu de la caméra</div>',
+                        unsafe_allow_html=True,
+                    )
+                    if st.session_state.registration_camera_started:
+                        registration_camera_preview()
+                        if st.session_state.registration_captured_frame is None:
+                            st.button(
+                                "Capturer",
+                                key="registration_capture_button",
+                                type="primary",
+                                on_click=on_capture_registration_photo,
+                            )
+                    else:
+                        st.info("La caméra est arrêtée.")
+                        st.button(
+                            "Démarrer la caméra",
+                            key="registration_start_camera_button",
+                            type="primary",
+                            on_click=on_start_registration_camera,
+                        )
+                with verification_column:
+                    st.markdown(
+                        '<div class="section-title">Vérification de la photo</div>',
+                        unsafe_allow_html=True,
+                    )
+                    captured_frame = st.session_state.registration_captured_frame
+                    if captured_frame is None:
+                        st.caption("La photo capturée apparaîtra ici.")
+                    else:
+                        st.image(
+                            captured_frame,
+                            channels="BGR",
+                            width=320,
+                            alt="Photo capturée pour l’enregistrement",
+                        )
+                        st.button(
+                            "Reprendre la photo",
+                            key="registration_retake_button",
+                            on_click=on_retake_registration_photo,
+                        )
+                if st.session_state.capture_error:
+                    st.error(st.session_state.capture_error)
+                save_column, cancel_column = st.columns(2, gap="medium")
+                with save_column:
+                    st.button(
+                        "Enregistrer l’utilisateur",
+                        key="registration_save_button",
                         type="primary",
-                        disabled=not camera.is_open or registered_users is None,
+                        disabled=(
+                            st.session_state.registration_captured_frame is None
+                            or not st.session_state.registration_name.strip()
+                            or registered_users is None
+                        ),
                         on_click=on_register_face,
                     )
                 with cancel_column:
-                    st.form_submit_button(
+                    st.button(
                         "Annuler",
+                        key="registration_cancel_button",
                         on_click=on_cancel_registration,
                     )
-            if not camera.is_open:
-                st.info("Démarrez la caméra depuis le contrôle du système avant la capture.")
         if st.session_state.capture_message:
             st.success(st.session_state.capture_message)
         if st.session_state.capture_error:
-            st.error(f"Enregistrement impossible : {st.session_state.capture_error}")
+            st.error(st.session_state.capture_error)
         if st.session_state.user_management_message:
             st.success(st.session_state.user_management_message)
         if st.session_state.user_management_error:
@@ -1058,49 +1186,44 @@ except (OSError, RuntimeError) as error:
     registry_error = str(error)
 
 navigation_labels = {
-    "Tableau": "⌂  Tableau",
+    "Tableau de bord": "⌂  Tableau de bord",
+    "Gestion des utilisateurs": "♙  Gestion des utilisateurs",
     "Arduino": "▦  Arduino",
     "Historique": "◷  Historique",
     "Paramètres": "⚙  Paramètres",
 }
 if st.session_state.get("page_navigation") not in navigation_labels:
     st.session_state.pop("page_navigation", None)
+st.session_state.setdefault("page_navigation", "Tableau de bord")
 
-with st.container():
-    brand_column, navigation_column, profile_column = st.columns([1.6, 4.2, 0.8])
-    with brand_column:
-        st.markdown(
-            '<div class="topbar-brand"><span class="brand-mark">⬟</span>AI Smart Security</div>',
-            unsafe_allow_html=True,
-        )
-    with navigation_column:
-        page = st.segmented_control(
-            "Navigation",
-            tuple(navigation_labels),
-            format_func=lambda label: navigation_labels[label],
-            default="Tableau",
-            selection_mode="single",
-            label_visibility="collapsed",
-            key="page_navigation",
-        )
-    with profile_column:
-        st.markdown('<div class="topbar-profile">◈ Sécurité</div>', unsafe_allow_html=True)
-st.markdown(
-    "<hr style='border:0;border-top:1px solid #e8efeb;margin:0 0 12px'>",
-    unsafe_allow_html=True,
+brand_column, navigation_column = st.columns(
+    [1, 4],
+    gap="small",
+    vertical_alignment="center",
 )
-
-if page != "Tableau" and camera.is_open:
-    live_camera(show_preview=False)
-
-if page == "Tableau":
+with brand_column:
     st.markdown(
-        '<div class="hero hero-compact"><div><span class="hero-kicker">SYSTÈME DE SURVEILLANCE INTELLIGENT</span>'
-        '<div class="hero-title">Tableau de bord</div>'
-        '<p>Reconnaissance faciale, détection gestuelle et contrôle sécurisé.</p></div>'
-        '<div class="hero-art" aria-hidden="true">◉</div></div>',
+        '<div class="topbar-brand"><span class="brand-mark">⬟</span>AI Smart Security</div>',
         unsafe_allow_html=True,
     )
+with navigation_column, st.container(horizontal_alignment="right"):
+    page = st.segmented_control(
+        "Navigation",
+        tuple(navigation_labels),
+        format_func=lambda label: navigation_labels[label],
+        selection_mode="single",
+        label_visibility="collapsed",
+        key="page_navigation",
+        width="stretch",
+    )
+
+if page != "Gestion des utilisateurs":
+    on_leave_user_management()
+
+if page not in ("Tableau de bord", "Gestion des utilisateurs") and camera.is_open:
+    live_camera(show_preview=False)
+
+if page == "Tableau de bord":
     user_count = "—" if registered_users is None else str(len(registered_users))
     metric_data = (
         ("♙", "Utilisateurs", user_count),
@@ -1108,7 +1231,7 @@ if page == "Tableau":
         ("☝", "Détection de main", "Activée" if st.session_state.hand_enabled else "Désactivée"),
         ("▦", "Connexion Arduino", f"Connecté · {st.session_state.serial_port}" if arduino.is_connected else "Déconnecté"),
     )
-    metrics = st.columns(4)
+    metrics = st.columns(4, gap="medium")
     for column, (icon, label, value) in zip(metrics, metric_data):
         with column:
             st.markdown(
@@ -1116,8 +1239,8 @@ if page == "Tableau":
                 f'<div class="metric-label">{label}</div><div class="metric-value">{escape(value)}</div></div></div>',
                 unsafe_allow_html=True,
             )
-    left, right = st.columns([1.55, 1], gap="medium")
-    with left, st.container(border=True):
+    left, right = st.columns([1.45, 1], gap="medium")
+    with left, st.container(border=True, height="stretch"):
         st.markdown(
             '<div class="section-title">Surveillance en temps réel</div>',
             unsafe_allow_html=True,
@@ -1127,8 +1250,24 @@ if page == "Tableau":
             st.error(f"Erreur Arduino : {st.session_state.arduino_error}")
     with right:
         render_dashboard_controls(registered_users, registry_error)
-    render_user_management(registered_users, registry_error)
+        with st.container(horizontal_alignment="left"):
+            st.button(
+                "+ Ajouter un utilisateur",
+                key="dashboard_add_user_button",
+                type="primary",
+                disabled=registered_users is None,
+                on_click=on_open_registration,
+                width="content",
+            )
     dashboard_status()
+
+elif page == "Gestion des utilisateurs":
+    render_page_intro(
+        "♙",
+        "Gestion des utilisateurs",
+        "Inscrivez des visages et gérez les utilisateurs autorisés.",
+    )
+    render_user_management(registered_users, registry_error)
 
 elif page == "Arduino":
     render_page_intro(
